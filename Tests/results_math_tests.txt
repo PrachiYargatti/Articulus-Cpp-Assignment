@@ -1,0 +1,67 @@
+PASS  solver returns success on regular matrix
+PASS  solver solution satisfies A x = b (pivoting needed)
+PASS  solver reports singular matrix
+PASS  solver reports zero matrix
+PASS  grid has exactly 400 points
+PASS  all points start unselected (gray)
+PASS  toggle selects a point
+PASS  toggle again deselects it
+PASS  contains() bounds
+PASS  selectedPositions lists selected points
+PASS  clearSelection resets all
+PASS  nearest point to a click
+PASS  click between four points selects nothing
+PASS  click outside grid selects nothing
+PASS  edge point selectable
+PASS  grid <-> canvas round trip
+PASS  grid is centered with margin
+PASS  non-square window keeps square cells (limited by the short side)
+PASS  grid stays horizontally centered in a wide window
+PASS  zero radius -> empty selection, no crash
+PASS  negative radius -> empty selection
+PASS  circle far outside grid -> empty selection
+PASS  tiny circle does not crash
+      (rasterizer property run: 2000 circles, 0 empty)
+PASS  every chosen point within +-0.5 spacing of circle; inner/outer bracket correct
+PASS  no duplicate cells
+PASS  ring is closed (every point has >= 2 neighbours) for circles inside the grid
+PASS  center (10,10), r=5: axis points chosen, inner radius 5, outer <= 5.5
+PASS  sub-grid movement of the center changes the result (no snapping)
+PASS  0 points -> FitNoPoints
+PASS  1 point -> FitTooFewPoints
+PASS  2 points -> FitTooFewPoints
+PASS  3 diagonal collinear points -> FitCollinear
+PASS  8 horizontal collinear points -> FitCollinear
+PASS  6 vertical collinear points -> FitCollinear
+PASS  collinear with fractional slope -> FitCollinear
+PASS  10 identical points -> FitTooFewPoints
+PASS  repeated points count once (2 distinct) -> FitTooFewPoints
+PASS  3 distinct points with many repeats -> circumcircle (6,6) r=sqrt2
+PASS  3 points -> exact circumcircle
+PASS  12 exact points on a circle -> parameters recovered to 1e-9
+PASS  algebraic-only mode also exact on exact data
+PASS  lattice points on x^2+y^2=25 -> center (10,10) r=5
+PASS  noisy full circle recovered within noise
+PASS  refinement never worse than algebraic fit on a noisy arc
+      (arc: algebraic rms 0.13709 r=6.722, refined rms 0.13064 r=7.370)
+PASS  result independent of point order
+PASS  repeated fitting is deterministic
+PASS  nearly collinear grid points -> large but finite circle
+PASS  numerically near-collinear points are rejected
+PASS  well conditioned far from the origin (normalisation works)
+PASS  ellipse: 0 points
+PASS  ellipse: 4 points -> too few
+PASS  ellipse: collinear points rejected
+PASS  ellipse exact data: horizontal ellipse
+PASS  ellipse exact data: vertical ellipse
+PASS  ellipse exact data: rotated 30 deg
+PASS  ellipse exact data: rotated -50 deg
+PASS  ellipse exact data: nearly circular
+PASS  ellipse exact data: perfect circle
+PASS  ellipse: minimum of 5 points on an ellipse -> exact
+PASS  ellipse: noisy data recovered within noise
+PASS  ellipse: poorly distributed points handled safely
+PASS  ellipse: hyperbola-shaped data handled safely
+PASS  ellipse: arbitrary lattice selection returns a valid ellipse
+
+63 checks, 0 failed

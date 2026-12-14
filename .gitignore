@@ -1,0 +1,13 @@
+# Visual Studio / build output
+bin/
+obj/
+.vs/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.user
+*.suo
+*.ipch
+# local test binaries
+Tests/MathTests

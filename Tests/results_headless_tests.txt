@@ -1,0 +1,62 @@
+=== Problem 1 ===
+PASS  mouse-motion callback is registered together with mouse and keyboard
+PASS  startup: exactly 400 points drawn
+PASS  startup: all 400 points gray
+PASS  startup: no circles
+PASS  dragging: one preview circle, grid unchanged
+PASS  dragging: preview centered exactly at mouse-down point with radius 100
+PASS  dragging: points still gray
+PASS  dragging further updates the radius continuously (r=120)
+PASS  release: some points blue, the rest gray, total still 400
+      (blue points: 24)
+PASS  release: exactly three circles drawn (original, inner, outer)
+PASS  original circle is thick blue, inner & outer are thin red, preview gone
+PASS  original circle keeps the exact radius (100 px)
+PASS  inner/outer circles lie within half a grid spacing of the original
+PASS  status line reports the result
+PASS  every blue point is within half a grid spacing of the drawn circle
+PASS  new mouse-down: grid back to all gray
+PASS  new mouse-down: old circles gone (only the new zero-size preview)
+PASS  second circle rasterized independently
+PASS  click without drag (radius 0): no crash, nothing highlighted, message shown
+PASS  large circle centered outside the grid, partly crossing it: points highlighted, no crash
+PASS  huge circle that fully encloses the grid (r ~ 778 px): nothing highlighted, no crash
+PASS  tiny circle near the canvas border: no crash
+PASS  circle completely outside the grid: empty selection handled
+PASS  mouse motion without a pressed button changes nothing
+PASS  right button and unrelated keys change nothing
+PASS  after resize the result is still drawn
+
+26 checks, 0 failed
+=== Problem 2 ===
+PASS  startup: 400 gray points
+PASS  startup: no circle
+PASS  click selects a point (blue)
+PASS  clicking the same point again deselects it (gray)
+PASS  click in the gap between four points selects nothing
+PASS  click in the margin outside the grid selects nothing
+PASS  click a few pixels off a point still selects it
+PASS  ...and toggles it off again
+PASS  G with no points: message, no circle, no crash
+PASS  G with 1 point: 'insufficient points'
+PASS  G with 2 points: 'insufficient points'
+PASS  G with 3 collinear points: rejected with message
+PASS  C clears the selection
+PASS  8 points selected (blue)
+PASS  G: best-fit circle displayed
+PASS  fitted circle has center (10,10) and radius 5 grid units (pixel check)
+PASS  selected points stay visible together with the circle
+PASS  pressing G repeatedly works (still one circle)
+PASS  changing the selection removes the stale circle
+PASS  fitting again with the new selection works
+PASS  C resets grid and removes the fitted circle
+PASS  three distinct points after repeated clicks -> circle
+PASS  E with 4 points: 'at least 5' message
+PASS  E: best-fit ellipse displayed
+PASS  ellipse is drawn in green
+PASS  circle (red) and ellipse (green) can be shown together
+PASS  C removes both
+PASS  E with nothing selected: message
+PASS  after resize circle and grid are still drawn
+
+29 checks, 0 failed
